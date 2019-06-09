@@ -17,7 +17,7 @@ If the data order exceeds 2 GB, the data will have to added to the shopping cart
 # Formatting the Data
 Use 'ncread' matlab function to open the files:
 
-GHI = ncread(filename, 'adj_atmos_sw_down_all_surface_1h');
-DNI = ncread(filename, 'adj_sfc_sw_direct_all_1h');
+`GHI = ncread(filename, 'adj_atmos_sw_down_all_surface_1h');` and
+`DNI = ncread(filename, 'adj_sfc_sw_direct_all_1h');`
 
 This will produce matrices of size 360 x 180 x T, where T is the number of hours in the calendar months over which your deployment spanned. Split these matrices into monthly matrices of size 360 x 180 x days_in_month*24 and save to mat file with the naming convention, 'CERES_SYN1deg_1H_TrAq_Ed4a_[YEAR]_[MONTH]_SW_Irr_Flux.mat', where [MONTH] is always two numbers (e.g. 01 or 12).
