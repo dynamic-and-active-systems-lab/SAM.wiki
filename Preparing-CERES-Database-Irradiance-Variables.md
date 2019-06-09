@@ -13,9 +13,11 @@ The SAM weather modeling is dependent on NASA's CERES irradiance data. The irrad
 7. Enter email address and select 'Get Data' button at the bottom of the page
 
 If the data order exceeds 2 GB, the data will have to added to the shopping cart and ordered. Follow the instructions to complete order. This process will result in nc file downloads.
- 
-# Preparing Data 
-
 
 # Formatting the Data
+Use 'ncread' matlab function to open the files:
 
+GHI = ncread(filename, 'adj_atmos_sw_down_all_surface_1h');
+DNI = ncread(filename, 'adj_sfc_sw_direct_all_1h');
+
+This will produce matrices of size 360 x 180 x T, where T is the number of hours in the calendar months over which your deployment spanned. Split these matrices into monthly values 
